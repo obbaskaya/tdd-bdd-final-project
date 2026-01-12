@@ -1,3 +1,4 @@
+
 # Copyright 2016, 2022 John J. Rofrano. All Rights Reserved.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,6 +30,18 @@ class ProductFactory(factory.Factory):
         """Maps factory to data model"""
 
         model = Product
-
     id = factory.Sequence(lambda n: n)
+    name = FuzzyChoice(choices=["Hat", "Pants", "Shirt", "Apple", "Banana", "Pots", "Towels", "Ford", "Chevy", "Hammer", "Wrench"])
+    description = factory.Faker("text")
+    price = FuzzyDecimal(0.5, 2000.0, precision=2)
+    available = FuzzyChoice(choices = [True, False]
+    category = FuzzyChoice(
+        choices=[
+            Category.UNKNOWN,
+            Category.CLOTHS,
+            Category.FOOD,
+            Category.HOUSEWARES,
+            Category.AUTOMOTIVE,
+            Category.TOOLS,
+        ])
    ## Add code to create Fake Products 
